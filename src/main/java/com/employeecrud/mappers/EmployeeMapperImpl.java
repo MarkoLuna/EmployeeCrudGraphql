@@ -1,0 +1,61 @@
+package com.employeecrud.mappers;
+
+import com.employeecrud.dto.EmployeeDto;
+import com.employeecrud.dto.EmployeeRequest;
+import com.employeecrud.dto.enums.EmployeeStatus;
+import com.employeecrud.entities.Employee;
+import jakarta.validation.constraints.NotNull;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+/**
+ * implementation for mapper class between {@link EmployeeDto}, {@link Employee} and {@link
+ * EmployeeRequest}.
+ */
+@Service
+public class EmployeeMapperImpl implements EmployeeMapper {
+
+  /** {@inheritDoc} */
+  public EmployeeDto convert(@NotNull Employee employee) {
+    return EmployeeDto.builder()
+        .id(employee.getId())
+        .firstName(employee.getFirstName())
+        .lastName(employee.getLastName())
+        .middleInitial(employee.getMiddleInitial())
+        .status(employee.getStatus())
+        .dateOfBirth(employee.getDateOfBirth())
+        .dateOfEmployment(employee.getDateOfEmployment())
+        .build();
+  }
+
+  /** {@inheritDoc} */
+  public List<EmployeeDto> convert(@NotNull List<Employee> employeeList) {
+    return employeeList.stream().map(this::convert).toList();
+  }
+
+  /** {@inheritDoc} */
+  public Employee convert(@NotNull EmployeeDto employeeDto) {
+    Employee employee = new Employee();
+    employee.setFirstName(employeeDto.firstName());
+    employee.setLastName(employeeDto.lastName());
+    employee.setMiddleInitial(employeeDto.middleInitial());
+    employee.setStatus(EmployeeStatus.ACTIVE);
+    employee.setDateOfBirth(employeeDto.dateOfBirth());
+    employee.setDateOfEmployment(employeeDto.dateOfEmployment());
+    return employee;
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  public Employee convert(EmployeeRequest employeeDto) {
+    Employee employee = new Employee();
+    employee.setFirstName(employeeDto.firstName());
+    employee.setLastName(employeeDto.lastName());
+    employee.setMiddleInitial(employeeDto.middleInitial());
+    employee.setStatus(EmployeeStatus.ACTIVE);
+    employee.setDateOfBirth(employeeDto.dateOfBirth());
+    employee.setDateOfEmployment(employeeDto.dateOfEmployment());
+    return employee;
+  }
+}

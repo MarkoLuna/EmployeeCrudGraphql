@@ -16,7 +16,6 @@ import java.time.LocalDate;
 public class Employee {
 
   @Id
-  @GeneratedValue(strategy = GenerationType.AUTO)
   private String id;
 
   private String firstName;

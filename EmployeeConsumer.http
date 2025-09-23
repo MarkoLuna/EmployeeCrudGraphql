@@ -14,7 +14,7 @@ GET http://{{domain}}/employees/0/10
 
 ###
 # @name GetEmployee
-GET http://{{domain}}/employees/e26b200a-a8d0-11e9-a2a3-2a2ae2dbcce4
+GET http://{{domain}}/employees/b857cd2e-a297-44d3-b0c1-26634ec25316
 
 ###
 # @name CreateEmployee
@@ -31,17 +31,18 @@ Content-Type: application/json
 
 ###
 # @name DeleteEmployee
-DELETE http://{{domain}}/employees/1d5cf451-ffcd-403a-a8c0-8338d0ce381d
+DELETE http://{{domain}}/employees/b857cd2e-a297-44d3-b0c1-26634ec25316
 
 ###
 # @name UpdateEmployee
-PUT http://{{domain}}/employees/e26b200a-a8d0-11e9-a2a3-2a2ae2dbcce4
+PUT http://{{domain}}/employees/b857cd2e-a297-44d3-b0c1-26634ec25316
 Content-Type: application/json
 
 {
   "firstName": "Mark",
-  "middleInitial": "L",
+  "middleInitial": "Luna",
   "lastName": "Luna",
   "dateOfBirth": "17-09-2012",
-  "dateOfEmployment": "17-09-2014"
+  "dateOfEmployment": "17-09-2014",
+  "status": "ACTIVE"
 }

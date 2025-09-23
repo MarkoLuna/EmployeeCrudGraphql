@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @AllArgsConstructor
@@ -49,6 +50,7 @@ public class EmployeeService {
     if (!existanEmployee.isEmpty()) return Optional.empty();
 
     Employee employee = employeeMapper.convert(req);
+    employee.setId(UUID.randomUUID().toString());
     employeeRepository.save(employee);
     EmployeeDto employeeDto = employeeMapper.convert(employee);
     return Optional.of(employeeDto);

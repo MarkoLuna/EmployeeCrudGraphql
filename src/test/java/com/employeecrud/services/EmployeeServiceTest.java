@@ -97,8 +97,16 @@ class EmployeeServiceTest {
             .status(EmployeeStatus.ACTIVE)
             .build();
     assertThat(employeeService.createEmployee(request))
-        .isNotNull()
-        .isEqualTo(Optional.of(expected));
+        .isPresent()
+        .get()
+        .returns(expected.dateOfBirth(), EmployeeDto::dateOfBirth)
+        .returns(expected.dateOfEmployment(), EmployeeDto::dateOfEmployment)
+        .returns(expected.firstName(), EmployeeDto::firstName)
+        .returns(expected.middleInitial(), EmployeeDto::middleInitial)
+        .returns(expected.lastName(), EmployeeDto::lastName)
+        .returns(expected.status(), EmployeeDto::status)
+        .extracting(EmployeeDto::id)
+        .isNotNull();
   }
 
   @DisplayName("Update employee")

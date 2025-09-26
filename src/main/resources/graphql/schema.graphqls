@@ -1,0 +1,33 @@
+type Query {
+    employeeById(id: ID!): Employee
+    findAllEmployees : [Employee]
+}
+
+type Mutation {
+    createEmployee(employee: InputEmployee!) : Employee,
+    updateEmployee(id: ID!, employee: InputEmployee!) : Employee,
+    deleteEmployeeById(id: String!) : String
+}
+
+type Employee {
+    id: ID
+    firstName: String
+    middleInitial: String
+    lastName: String
+    dateOfBirth: String
+    dateOfEmployment: String
+    status: EmployeeStatus
+}
+
+input InputEmployee {
+    firstName: String
+    middleInitial: String
+    lastName: String
+    dateOfBirth: String
+    dateOfEmployment: String
+}
+
+enum EmployeeStatus {
+    ACTIVE
+    INACTIVE
+}

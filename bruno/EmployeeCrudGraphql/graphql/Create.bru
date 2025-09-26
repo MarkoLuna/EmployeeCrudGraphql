@@ -1,0 +1,30 @@
+meta {
+  name: Create
+  type: graphql
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/graphql
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation {
+    createEmployee(employee:  {
+       firstName: "mmmm3",
+       middleInitial: "l",
+       lastName: "luna",
+       dateOfBirth: "2025-09-17"
+       dateOfEmployment: "2025-09-17"
+    }) {
+        id
+        firstName
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

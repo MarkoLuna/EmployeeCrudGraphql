@@ -1,0 +1,26 @@
+meta {
+  name: Update
+  type: graphql
+  seq: 4
+}
+
+post {
+  url: http://localhost:8080/graphql
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation {
+    updateEmployee(id: "c87ef450-732b-40a7-b4e8-bb0bea4cf981", employee:  {
+       firstName: "marcos 2"
+    }) {
+      id
+      firstName
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

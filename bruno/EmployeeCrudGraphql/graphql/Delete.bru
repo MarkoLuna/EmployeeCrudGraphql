@@ -1,0 +1,21 @@
+meta {
+  name: Delete
+  type: graphql
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/graphql
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation {
+    deleteEmployeeById(id: "c94d8145-b389-43c4-9253-12146e8bfb44")
+  }
+}
+
+settings {
+  encodeUrl: true
+}

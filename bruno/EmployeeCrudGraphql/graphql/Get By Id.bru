@@ -1,0 +1,23 @@
+meta {
+  name: Get By Id
+  type: graphql
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/graphql
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query {
+    employeeById(id: "c87ef450-732b-40a7-b4e8-bb0bea4cf981") {
+      firstName
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Update
+  type: http
+  seq: 3
+}
+
+put {
+  url: http://localhost:8080/employees/ece419cb-bc38-4478-9c93-e62aa66bed60
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "firstName": "Mark",
+    "middleInitial": "Luna",
+    "lastName": "Luna",
+    "dateOfBirth": "17-09-2012",
+    "dateOfEmployment": "17-09-2014",
+    "status": "ACTIVE"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

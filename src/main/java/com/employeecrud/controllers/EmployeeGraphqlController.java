@@ -4,13 +4,15 @@ import com.employeecrud.dto.EmployeeDto;
 import com.employeecrud.dto.EmployeeRequest;
 import com.employeecrud.exceptions.EmployeeException;
 import com.employeecrud.services.EmployeeService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
+
+import java.util.List;
 
 @Controller
 @RequiredArgsConstructor
@@ -18,12 +20,14 @@ public class EmployeeGraphqlController {
 
   private final EmployeeService employeeService;
 
-//  @QueryMapping("findAllEmployees")
-  public Page<EmployeeDto> list(
-          @Argument Integer page,
-          @Argument Integer pageSize) {
+  @QueryMapping(name = "findAllEmployees")
+  public List<EmployeeDto> list(
+      @Argument Integer page,
+      @Argument Integer pageSize) {
 
-    return employeeService.list(page, pageSize);
+    int p = page != null ? page : 0;
+    int ps = pageSize != null ? pageSize : 10;
+    return employeeService.list(p, ps).getContent();
   }
 
   @QueryMapping(name = "employeeById")
@@ -32,7 +36,7 @@ public class EmployeeGraphqlController {
   }
 
   @MutationMapping(name = "createEmployee")
-  public EmployeeDto saveEmployee(@Argument(name = "employee") EmployeeRequest request) {
+  public EmployeeDto saveEmployee(@Valid @Argument(name = "employee") EmployeeRequest request) {
     return employeeService
             .createEmployee(request)
             .orElseThrow(() -> new EmployeeException(HttpStatus.BAD_REQUEST, "Employee already exists .."));
@@ -41,7 +45,7 @@ public class EmployeeGraphqlController {
   @MutationMapping(name = "updateEmployee")
   public EmployeeDto updateEmployee(
       @Argument(name = "id") String employeeId,
-      @Argument(name = "employee") EmployeeDto request) {
+      @Valid @Argument(name = "employee") EmployeeDto request) {
     return employeeService.updateEmployee(employeeId, request);
   }
 

@@ -1,0 +1,41 @@
+@domain=localhost:8080
+
+### @name Employee by Id
+POST http://{{domain}}/graphql
+Content-Type: application/json
+
+{
+  "query": "query { employeeById(id: \"9f7d5ad7-e476-4503-b132-3654a380226c\") { id firstName middleInitial lastName dateOfBirth dateOfEmployment status } }"
+}
+
+### @name Find All Employees
+POST http://{{domain}}/graphql
+Content-Type: application/json
+
+{
+  "query": "query { findAllEmployees(page: 0, pageSize: 10) { id firstName lastName } }"
+}
+
+### @name Create Employee
+POST http://{{domain}}/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { createEmployee(employee: { firstName: \"Jane\", middleInitial: \"M\", lastName: \"Doe\", dateOfBirth: \"1990-01-15\", dateOfEmployment: \"2023-06-01\", status: ACTIVE }) { id firstName middleInitial lastName dateOfBirth dateOfEmployment status } }"
+}
+
+### @name Update Employee
+POST http://{{domain}}/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { updateEmployee(id: \"273cf0ee-e6dd-4a07-9aad-d4cfd886d537\", employee: { firstName: \"Jane\", middleInitial: \"M\", lastName: \"Smith\", dateOfBirth: \"1990-01-15\", dateOfEmployment: \"2023-06-01\", status: ACTIVE }) { id firstName middleInitial lastName dateOfBirth dateOfEmployment status } }"
+}
+
+### @name Delete Employee
+POST http://{{domain}}/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { deleteEmployeeById(id: \"273cf0ee-e6dd-4a07-9aad-d4cfd886d537\") }"
+}

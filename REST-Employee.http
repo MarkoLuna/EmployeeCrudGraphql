@@ -14,7 +14,7 @@ GET http://{{domain}}/employees/0/10
 
 ###
 # @name GetEmployee
-GET http://{{domain}}/employees/b857cd2e-a297-44d3-b0c1-26634ec25316
+GET http://{{domain}}/employees/9f7d5ad7-e476-4503-b132-3654a380226c
 
 ###
 # @name CreateEmployee
@@ -31,11 +31,11 @@ Content-Type: application/json
 
 ###
 # @name DeleteEmployee
-DELETE http://{{domain}}/employees/b857cd2e-a297-44d3-b0c1-26634ec25316
+DELETE http://{{domain}}/employees/89f03900-f030-4fbd-9841-2e8c4362d46d
 
 ###
 # @name UpdateEmployee
-PUT http://{{domain}}/employees/b857cd2e-a297-44d3-b0c1-26634ec25316
+PUT http://{{domain}}/employees/9f7d5ad7-e476-4503-b132-3654a380226c
 Content-Type: application/json
 
 {
@@ -45,22 +45,4 @@ Content-Type: application/json
   "dateOfBirth": "17-09-2012",
   "dateOfEmployment": "17-09-2014",
   "status": "ACTIVE"
-}
-
-###
-# @name Get Employee by Id using graphql
-POST http://{{domain}}/graphql
-Content-Type: application/json
-
-{
-  "query":"query {employeeById(id: \"c87ef450-732b-40a7-b4e8-bb0bea4cf981\") { firstName dateOfBirth}}"
-}
-
-###
-# @name Delete Employee using graphql
-POST http://{{domain}}/graphql
-Content-Type: application/json
-
-{
-    "query": "mutation {\r\n  deleteEmployeeById(id: \"7293007c-8a94-44e6-ab04-b8540cc03533\")\r\n}"
 }

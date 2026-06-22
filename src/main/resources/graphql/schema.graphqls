@@ -1,6 +1,6 @@
 type Query {
     employeeById(id: ID!): Employee
-    findAllEmployees : [Employee]
+    findAllEmployees(page: Int = 0, pageSize: Int = 10) : [Employee]
 }
 
 type Mutation {
@@ -25,6 +25,7 @@ input InputEmployee {
     lastName: String
     dateOfBirth: String
     dateOfEmployment: String
+    status: EmployeeStatus
 }
 
 enum EmployeeStatus {

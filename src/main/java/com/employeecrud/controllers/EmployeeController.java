@@ -5,67 +5,69 @@ import com.employeecrud.dto.EmployeeRequest;
 import com.employeecrud.exceptions.EmployeeException;
 import com.employeecrud.services.EmployeeService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(value = "/employees")
 @Validated
+@RequiredArgsConstructor
 public class EmployeeController {
 
-  @Autowired private EmployeeService employeeService;
+  private final EmployeeService employeeService;
 
   @GetMapping("/{page}/{size}")
-  public ResponseEntity<Page<EmployeeDto>> list(
+  @ResponseStatus(HttpStatus.OK)
+  public Page<EmployeeDto> list(
           @PathVariable("page")
           Integer page,
           @PathVariable("size")
           Integer pageSize) {
 
-    Page<EmployeeDto> employeeDtoList = employeeService.list(page, pageSize);
-    return new ResponseEntity<>(employeeDtoList, HttpStatus.OK);
+    return employeeService.list(page, pageSize);
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<EmployeeDto> getEmployee(
+  @ResponseStatus(HttpStatus.OK)
+  public EmployeeDto getEmployee(
           @PathVariable("id")
           String employeeId) {
 
-    EmployeeDto employee = employeeService.getEmployee(employeeId);
-    return new ResponseEntity<>(employee, HttpStatus.OK);
+    return employeeService.getEmployee(employeeId);
   }
 
   @PostMapping
-  public ResponseEntity<EmployeeDto> saveEmployee(
+  @ResponseStatus(HttpStatus.OK)
+  public EmployeeDto saveEmployee(
           @Valid
           @RequestBody
           EmployeeRequest request) {
 
-    EmployeeDto employee =
+    return
         employeeService
             .createEmployee(request)
             .orElseThrow(() -> new EmployeeException(HttpStatus.BAD_REQUEST, "Employee already exists .."));
-    return new ResponseEntity<>(employee, HttpStatus.OK);
   }
 
   @PutMapping(value = "/{id}")
-  public ResponseEntity<EmployeeDto> updateEmployee(
-      @PathVariable("id") String employeeId, @Valid @RequestBody EmployeeDto request) {
+  @ResponseStatus(HttpStatus.OK)
+  public EmployeeDto updateEmployee(
+      @PathVariable("id") String employeeId, 
+      @Valid @RequestBody EmployeeDto request) {
 
-    EmployeeDto employee = employeeService.updateEmployee(employeeId, request);
-    return new ResponseEntity<>(employee, HttpStatus.OK);
+    return employeeService.updateEmployee(employeeId, request);
   }
 
   @DeleteMapping("/{id}")
-  public ResponseEntity<String> deleteEmployee(
+  @ResponseStatus(HttpStatus.OK)
+  public String deleteEmployee(
           @PathVariable("id")
           String employeeId) {
 
     employeeService.deleteEmployee(employeeId);
-    return new ResponseEntity<>("Employee Deleted", HttpStatus.OK);
+    return "Employee Deleted";
   }
 }

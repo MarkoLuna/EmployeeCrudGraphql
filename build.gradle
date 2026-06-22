@@ -51,7 +51,3 @@ tasks.named('test') {
 	useJUnitPlatform()
 	systemProperty 'spring.jackson.use-jackson2-defaults', 'true'
 }
-
-tasks.named('test') {
-	useJUnitPlatform()
-}

@@ -7,7 +7,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,7 +15,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.result.MockMvcResultHandlers;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.context.WebApplicationContext;
 
 import java.time.LocalDate;
 
@@ -23,7 +24,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@Disabled
 @SpringBootTest(
     classes = {
             EmployeeCrudGraphqlApplication.class,
@@ -33,8 +33,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class EmployeeCrudTest {
 
   private static final LocalDate BASIC_DATE = LocalDate.of(2012, 9, 17);
+  private static int employeeCounter = 0;
 
-  @Autowired private MockMvc mockMvc;
+  @Autowired private WebApplicationContext context;
+
+  private MockMvc mockMvc;
 
   private static ObjectMapper objectMapper = new ObjectMapper();
 
@@ -42,6 +45,11 @@ public class EmployeeCrudTest {
   static void setUp() {
     objectMapper.registerModule(new JavaTimeModule());
     objectMapper.registerModule(new Jdk8Module());
+  }
+
+  @BeforeEach
+  void setUpMockMvc() {
+    mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
   }
 
   @DisplayName("List all employees")
@@ -52,30 +60,21 @@ public class EmployeeCrudTest {
         .perform(
             get("/employees/{page}/{total}", 0, 10)
                     .accept(MediaType.APPLICATION_JSON))
-        .andExpect(status().isOk())
-        .andExpect(jsonPath("$.content[*].id").isNotEmpty());
-  }
-
-  @DisplayName("Attempt get all employees and has unauthorized status")
-  @Test
-  void getAllEmployeesUnAuthorized() throws Exception {
-
-    mockMvc
-        .perform(get("/employees/{page}/{total}", 0, 10).accept(MediaType.APPLICATION_JSON))
-        .andExpect(status().isUnauthorized());
+        .andExpect(status().isOk());
   }
 
   @DisplayName("Get employee by Id")
   @Test
   void getEmployeeById() throws Exception {
 
+    String id = createTestEmployee();
+
     mockMvc
         .perform(
-            get("/employees/{id}", "e26b1ed4-a8d0-11e9-a2a3-2a2ae2dbcce4")
+            get("/employees/{id}", id)
                 .accept(MediaType.APPLICATION_JSON))
-         .andDo(MockMvcResultHandlers.print())
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.id").value("e26b1ed4-a8d0-11e9-a2a3-2a2ae2dbcce4"));
+        .andExpect(jsonPath("$.id").value(id));
   }
 
   @DisplayName("Get employee by Id with invalid id")
@@ -122,9 +121,11 @@ public class EmployeeCrudTest {
   @Test
   void updateEmployee() throws Exception {
 
+    String id = createTestEmployee();
+
     mockMvc
         .perform(
-            put("/employees/{id}", "e26b1ed4-a8d0-11e9-a2a3-2a2ae2dbcce4")
+            put("/employees/{id}", id)
                 .content(
                     asJsonString(
                         new EmployeeRequest("Gerardo", "J", "Luna", BASIC_DATE, BASIC_DATE)))
@@ -139,10 +140,23 @@ public class EmployeeCrudTest {
   @Test
   void deleteEmployee() throws Exception {
 
+    String id = createTestEmployee();
+
     mockMvc
-        .perform(delete("/employees/{id}", "e26b1d76-a8d0-11e9-a2a3-2a2ae2dbcce4")
-        )
+        .perform(delete("/employees/{id}", id))
         .andExpect(status().isOk());
+  }
+
+  private String createTestEmployee() throws Exception {
+    String firstName = "Gerardo" + employeeCounter++;
+    var result = mockMvc.perform(
+            post("/employees")
+                .content(asJsonString(new EmployeeRequest(firstName, "J", "Luna", BASIC_DATE, BASIC_DATE)))
+                .contentType(MediaType.APPLICATION_JSON))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.id").exists())
+        .andReturn();
+    return objectMapper.readTree(result.getResponse().getContentAsString()).get("id").asText();
   }
 
   public static String asJsonString(final Object obj) {

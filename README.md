@@ -5,7 +5,7 @@ A Spring Boot application that provides CRUD operations for employees using Grap
 ## Overview
 
 This project demonstrates a complete employee management system built with:
-- **Spring Boot 3.5.5** with Java 21
+- **Spring Boot 4.0.6** with Java 21
 - **GraphQL** for API queries and mutations
 - **Spring Data JPA** for data persistence
 - **H2 Database** for in-memory data storage
@@ -74,7 +74,7 @@ http://localhost:8080/graphiql
 - **POST** `/graphql` - Main GraphQL endpoint
 
 ### REST Endpoints
-- **GET** `/employees` - Get all employees (REST API)
+- **GET** `/employees/{page}/{size}` - Get paginated employees (REST API)
 - **POST** `/employees` - Create new employee (REST API)
 - **GET** `/employees/{id}` - Get employee by ID (REST API)
 - **PUT** `/employees/{id}` - Update employee (REST API)
@@ -82,10 +82,10 @@ http://localhost:8080/graphiql
 
 ## Sample GraphQL Queries
 
-### Get All Employees
+### Find All Employees
 ```graphql
 query {
-  employees {
+  findAllEmployees(page: 0, pageSize: 10) {
     id
     firstName
     lastName
@@ -99,10 +99,12 @@ query {
 ### Get Employee by ID
 ```graphql
 query {
-  employee(id: "employee-id") {
+  employeeById(id: "employee-id") {
     id
     firstName
     lastName
+    dateOfBirth
+    dateOfEmployment
     status
   }
 }
@@ -111,19 +113,33 @@ query {
 ### Create Employee
 ```graphql
 mutation {
-  createEmployee(employeeRequest: {
+  createEmployee(employee: {
     firstName: "John"
     lastName: "Doe"
     dateOfBirth: "1990-01-01"
     dateOfEmployment: "2020-01-01"
-    status: "ACTIVE"
+    status: ACTIVE
   }) {
     id
     firstName
     lastName
+    status
   }
 }
 ```
+
+## API Consumer Files
+
+The project root includes HTTP request files for easy API exploration:
+- **`REST-Employee.http`** — REST CRUD operations and actuator health check
+- **`GraphQL-Employee.http`** — GraphQL queries and mutations
+
+Open these files in IntelliJ IDEA or VS Code (with REST Client extension) and execute requests directly.
+
+## Date Format
+
+- **REST API**: uses `dd-MM-yyyy` format for date fields (e.g., `"17-09-2012"`)
+- **GraphQL API**: uses ISO `yyyy-MM-dd` format for date fields (e.g., `"1990-01-15"`)
 
 ## Testing
 
@@ -169,11 +185,6 @@ http://localhost:8080/h2-console
 ### Building the Project
 ```bash
 ./gradlew build
-```
-
-### Running Tests
-```bash
-./gradlew test
 ```
 
 ### Code Formatting

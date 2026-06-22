@@ -186,19 +186,3 @@ http://localhost:8080/h2-console
 ```bash
 ./gradlew build
 ```
-
-### Code Formatting
-The project uses standard Java formatting conventions.
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests for new functionality
-5. Run the test suite
-6. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License.
